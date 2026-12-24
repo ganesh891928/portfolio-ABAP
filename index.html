@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganesh Sambangi — SAP ABAP Developer</title>
+<meta name="description" content="Portfolio of Ganesh Sambangi, aspiring SAP ABAP Developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#4f46e5;--indigo-light:#818cf8;--pink:#ec4899;--cyan:#06b6d4;--amber:#f59e0b;--bg:#050510;--surface:rgba(255,255,255,.04);--border:rgba(255,255,255,.08);--text:#e2e8f0;--muted:#94a3b8;--head:'Syne',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--indigo),var(--pink));border-radius:3px}
+.grad{background:linear-gradient(120deg,var(--indigo-light),var(--pink),var(--cyan),var(--indigo-light));background-size:300% 300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 8s ease infinite}
+@keyframes shift{50%{background-position:100% 50%}}
+@keyframes pulse{50%{opacity:.4;transform:scale(.8)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes fill{to{width:100%}}
+#particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .5s,visibility .5s}
+.js #loader{display:flex}
+#loader.hide{opacity:0;visibility:hidden}
+#loader b{font-family:var(--head);font-size:80px}
+#loader i{width:220px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+#loader i::after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--indigo),var(--pink),var(--cyan));animation:fill 1.1s forwards}
+#loader small{letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 5%;background:rgba(5,5,16,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--head);font-weight:800;font-size:22px}
+.links{display:flex;gap:36px;align-items:center;list-style:none;font-size:15px;color:var(--muted)}
+.links a:hover{color:#fff}
+.links .resume{border:1px solid var(--indigo-light);color:var(--indigo-light);border-radius:8px;padding:7px 18px}
+#menu{display:none;background:none;border:1px solid var(--border);color:#fff;border-radius:8px;padding:6px 12px;font-size:18px}
+main,footer{position:relative}
+section{max-width:1200px;margin:0 auto;padding:90px 5%}
+#hero{min-height:100vh;display:grid;grid-template-columns:1.25fr 1fr;gap:50px;align-items:center;padding-top:120px}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(6,182,212,.3);background:rgba(6,182,212,.08);color:var(--cyan);border-radius:40px;padding:8px 20px;font-size:14px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+h1{font-family:var(--head);font-size:clamp(46px,7.2vw,88px);line-height:1.08;margin:26px 0 20px}
+h1 span{display:block}
+.role{font-family:var(--head);font-size:clamp(21px,2.4vw,28px);color:var(--muted);min-height:45px}
+.role b{color:var(--amber);font-weight:700}
+.intro{color:var(--muted);font-size:17px;max-width:520px;margin:18px 0 34px}
+.btns{display:flex;gap:18px;flex-wrap:wrap}
+.btn{padding:14px 30px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--border);transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.btn.main{background:linear-gradient(135deg,var(--indigo),var(--pink));border-color:transparent;color:#fff;box-shadow:0 4px 20px rgba(79,70,229,.3)}
+.orbit{position:relative;justify-self:center;width:min(440px,100%);aspect-ratio:1;display:grid;place-items:center}
+.orbit::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(129,140,248,.3);background:radial-gradient(circle,rgba(236,72,153,.14),transparent 68%);animation:spin 40s linear infinite}
+.card{position:relative;width:78%;background:#110f30;border:1px solid rgba(129,140,248,.25);border-radius:28px;padding:40px 28px 34px;text-align:center}
+.avatar{width:128px;height:128px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--indigo),var(--pink));font:800 40px var(--head);color:#fff;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.card h2{font:700 19px var(--head)}
+.card p{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);margin-top:24px;padding-top:22px}
+.stats b{display:block;font:800 22px var(--head);color:var(--cyan)}
+.stats{column-gap:10px}
+.stats span{font-size:10px;letter-spacing:0;text-transform:uppercase;color:var(--muted)}
+.ticker{position:relative;overflow:hidden;border-block:1px solid var(--border);background:var(--surface);padding:16px 0;white-space:nowrap}
+.ticker div{display:inline-flex;animation:scroll 30s linear infinite}
+.ticker span{padding:0 28px;font:600 13px var(--head);letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.ticker span::before{content:"✦";color:var(--pink);margin-right:28px}
+.label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.label::before{content:"";width:24px;height:2px;background:var(--cyan)}
+.title{font:800 clamp(32px,5vw,52px)/1.1 var(--head);color:#fff;margin-bottom:14px}
+.sub{color:var(--muted);max-width:540px;margin-bottom:50px}
+h3{font-family:var(--head)}
+.group{font:700 20px var(--head);margin:56px 0 20px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
+.bar div{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:9px}
+.bar small{color:var(--muted);white-space:nowrap}
+.bar i{display:block;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--indigo),var(--pink));transition:width 1.2s .2s}
+.js .reveal:not(.visible) .bar i::after{width:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{font-size:13px;padding:7px 15px;border-radius:8px;border:1px solid rgba(6,182,212,.22);background:rgba(6,182,212,.07);color:var(--cyan)}
+.chips.pink span{border-color:rgba(236,72,153,.22);background:rgba(236,72,153,.07);color:#f9a8d4}
+.chips.amber span{border-color:rgba(245,158,11,.22);background:rgba(245,158,11,.07);color:var(--amber);font-size:12px;padding:4px 10px}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;transition:transform .25s,border-color .25s}
+.box:hover{transform:translateY(-4px);border-color:rgba(129,140,248,.45)}
+.timeline{position:relative;padding-left:48px}
+.timeline::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:2px;background:linear-gradient(var(--indigo),var(--pink))}
+.timeline .box{position:relative}
+.timeline .box::before{content:"";position:absolute;left:-44px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.tag{float:right;font-size:11px;font-weight:600;color:var(--indigo-light);border:1px solid rgba(129,140,248,.35);border-radius:8px;padding:5px 12px}
+.org{color:var(--cyan);font-size:14px;margin:8px 0 2px}
+.when{color:var(--muted);font-size:13px}
+.box ul{margin:16px 0;padding-left:18px;color:var(--muted);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.project{display:flex;flex-direction:column;border-top:2px solid var(--indigo-light)}
+.project .icon{font-size:32px}
+.project h3{font-size:18px;line-height:1.35;margin:14px 0 6px}
+.project .chips{margin-top:auto}
+.edu{display:flex;justify-content:space-between;gap:24px;align-items:center}
+.cgpa{text-align:center;font-size:12px;color:var(--muted)}
+.cgpa b{display:block;font:800 42px var(--head);color:var(--cyan)}
+.cert h3{font-size:15px;margin:10px 0 6px}
+.cert p,.project p{color:var(--muted);font-size:14px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.contact .box{display:flex;gap:18px;align-items:center;padding:18px 22px;margin-bottom:14px;overflow-wrap:anywhere}
+.contact .box>span{font-size:22px}
+.contact small{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.rings{justify-self:center;width:260px;height:260px;border-radius:50%;border:1px solid rgba(6,182,212,.3);display:grid;place-items:center}
+.rings .avatar{margin:0;box-shadow:0 0 0 22px rgba(236,72,153,.08),0 0 60px rgba(79,70,229,.5)}
+footer{text-align:center;padding:34px 5%;border-top:1px solid var(--border);background:#080820;color:var(--muted);font-size:14px}
+.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s,transform .7s}
+.js .reveal.visible{opacity:1;transform:none}
+#dot,#ring{position:fixed;left:-99px;top:-99px;border-radius:50%;pointer-events:none;z-index:99;translate:-50% -50%;display:none}
+#dot{width:8px;height:8px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+#ring{width:36px;height:36px;border:2px solid rgba(236,72,153,.6);transition:left .12s,top .12s,width .2s,height .2s}
+.fine,.fine a{cursor:none}
+.fine #dot,.fine #ring{display:block}
+@media(max-width:900px){
+#hero,.contact{grid-template-columns:minmax(0,1fr)}
+.cols,.bars{grid-template-columns:minmax(0,1fr)}
+#menu{display:block}
+.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:18px;padding:24px;background:var(--bg);border-bottom:1px solid var(--border)}
+.links.open{display:flex}
+.rings{display:none}
+.tag{float:none;display:inline-block;margin-bottom:12px}
+.edu{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div id="loader"><b class="grad">GS</b><i></i><small>Loading portfolio</small></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div id="dot"></div><div id="ring"></div>
+
+<nav>
+  <a class="logo grad" href="#hero">Ganesh Sambangi</a>
+  <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+  <ul class="links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a class="resume" href="https://drive.google.com/file/d/1sUJFpYYw8bC4KCyWr6dcGIv-dcmz0jAI/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a></li>
+  </ul>
+</nav>
+
+<main>
+<section id="hero">
+  <div>
+    <span class="badge">Available for Opportunities</span>
+    <h1><span class="grad">Ganesh</span><span class="grad">Sambangi</span></h1>
+    <p class="role"><b>SAP ABAP</b> Developer</p>
+    <p class="intro">B.Tech IT graduate trained in SAP ABAP, with hands-on practice in the Data Dictionary, Open SQL, ALV reports and Object-Oriented ABAP, and a working familiarity with IDocs, ALE and SmartForms.</p>
+    <div class="btns"><a class="btn main" href="#projects">View Projects ✦</a><a class="btn" href="#contact">Get in Touch →</a></div>
+  </div>
+  <div class="orbit">
+    <div class="card">
+      <div class="avatar"><img src="photo.jpg" alt="Ganesh Sambangi"></div>
+      <h2>Ganesh Sambangi</h2>
+      <p>SAP ABAP • OOP ABAP • S/4HANA</p>
+      <div class="stats">
+        <div><b>3</b><span>Projects</span></div>
+        <div><b>3</b><span>Certificates</span></div>
+        <div><b>8.0</b><span>CGPA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+<section id="skills" class="reveal">
+  <p class="label">Technical expertise</p>
+  <h2 class="title">Skills &amp; <span class="grad">Technologies</span></h2>
+  <p class="sub">ABAP development, the Data Dictionary, RICEFW objects, forms and integration.</p>
+  <div class="bars">
+    <div class="bar"><div><span>ABAP Programming</span><small>Hands-on</small></div><i style="--w:85%"></i></div>
+    <div class="bar"><div><span>Data Dictionary (DDIC)</span><small>Hands-on</small></div><i style="--w:85%"></i></div>
+    <div class="bar"><div><span>Classical, Interactive &amp; ALV Reports</span><small>Hands-on</small></div><i style="--w:85%"></i></div>
+    <div class="bar"><div><span>Internal Tables &amp; Open SQL</span><small>Hands-on</small></div><i style="--w:85%"></i></div>
+    <div class="bar"><div><span>Object-Oriented ABAP</span><small>Hands-on</small></div><i style="--w:85%"></i></div>
+    <div class="bar"><div><span>IDocs, ALE, BDC &amp; Function Modules</span><small>Familiar</small></div><i style="--w:65%"></i></div>
+    <div class="bar"><div><span>SmartForms</span><small>Familiar</small></div><i style="--w:65%"></i></div>
+    <div class="bar"><div><span>S/4HANA &amp; Modern ABAP</span><small>Basic</small></div><i style="--w:45%"></i></div>
+  </div>
+  <h3 class="group">Tech Stack</h3>
+  <div class="chips">
+    <span>Field Symbols</span><span>Work Areas</span><span>Joins</span><span>Tables</span><span>Structures</span><span>Views</span><span>Data Elements</span><span>Domains</span><span>Search Helps</span><span>BDC</span><span>BAPI</span><span>RFC</span><span>User Exits</span><span>BADIs</span><span>SmartForms</span><span>SAP Scripts</span><span>Adobe Forms</span><span>IDocs</span><span>ALE</span><span>Dialog Programming</span><span>SAP S/4HANA</span><span>SAC</span><span>Datasphere</span><span>SAP GUI</span><span>Eclipse ADT</span><span>Git</span>
+  </div>
+</section>
+
+<section id="training" class="reveal">
+  <p class="label">Professional training</p>
+  <h2 class="title">My <span class="grad">Training</span></h2>
+  <p class="sub">Practical SAP ABAP development through hands-on sessions.</p>
+  <div class="timeline">
+    <article class="box">
+      <span class="tag">ONE IT SOLUTIONS</span>
+      <h3>SAP ABAP Developer – Professional Training</h3>
+      <p class="org">One IT Solutions</p>
+      <p class="when">Jul 2026 – Dec 2026 • Hyderabad</p>
+      <ul>
+        <li>Completed professional training in SAP ABAP Development with hands-on practical sessions.</li>
+        <li>Practiced Classical, Interactive and ALV Reports, DDIC and Object-Oriented ABAP.</li>
+        <li>Worked with Internal Tables, Work Areas, Field Symbols, Open SQL, Joins and Function Modules.</li>
+        <li>Gained practical exposure to BDC, IDocs, ALE, SmartForms, SAP Scripts and debugging.</li>
+        <li>Studied SAP S/4HANA fundamentals, Modern ABAP Syntax and RICEFW development concepts.</li>
+      </ul>
+      <div class="chips"><span>ALV</span><span>DDIC</span><span>OOP ABAP</span><span>BDC</span><span>RICEFW</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <p class="label">What I've built</p>
+  <h2 class="title">Featured <span class="grad">Projects</span></h2>
+  <p class="sub">From custom transactions to ALV reporting and system integration.</p>
+  <div class="cols">
+    <article class="box project">
+      <span class="icon">👥</span><h3>Employee &amp; Department Management System</h3><p class="when">2026</p>
+      <ul><li>Developed custom transaction codes for employee and department data maintenance.</li><li>Implemented create, change, display and delete for employee records.</li><li>Designed custom DDIC tables and the employee–department relationships.</li><li>Added data validation and Open SQL operations, with debugging.</li></ul>
+      <div class="chips amber"><span>SAP ABAP</span><span>DDIC</span><span>T-Codes</span><span>Open SQL</span></div>
+    </article>
+    <article class="box project">
+      <span class="icon">📊</span><h3>Sales Order Management and Reporting System</h3><p class="when">2026</p>
+      <ul><li>Built reports on sales order header, item and product data using Open SQL JOINs.</li><li>Implemented Object-Oriented ALV reports for interactive display.</li><li>Used event handling and double-click to show item details.</li><li>Applied internal tables, field symbols and debugging.</li></ul>
+      <div class="chips amber"><span>SAP ABAP</span><span>OOP ALV</span><span>JOINs</span><span>Events</span></div>
+    </article>
+    <article class="box project">
+      <span class="icon">🔗</span><h3>IDoc-Based Data Integration Using ALE</h3><p class="when">2026</p>
+      <ul><li>Implemented IDoc-based data exchange between SAP clients using ALE.</li><li>Configured logical systems, RFC destinations, ports and partner profiles.</li><li>Worked with distribution models and message types.</li><li>Monitored and troubleshot IDocs using standard transactions.</li></ul>
+      <div class="chips amber"><span>SAP ECC</span><span>IDoc</span><span>ALE</span><span>RFC</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <p class="label">Academic background</p>
+  <h2 class="title">Education &amp; <span class="grad">Certifications</span></h2>
+  <p class="sub">Academic foundation and SAP learning.</p>
+  <div class="box edu">
+    <div><h3>B.Tech in Information Technology</h3><p class="org">Sagi Rama Krishnam Raju Engineering College</p><p class="when">Bhimavaram, AP • 2022 – 2026</p></div>
+    <div class="cgpa"><b>8.0</b>CGPA / 10</div>
+  </div>
+  <h3 class="group">Relevant Coursework</h3>
+  <div class="chips pink"><span>Object-Oriented Programming</span><span>Database Management Systems</span><span>Data Structures</span><span>Operating Systems</span><span>Computer Networks</span><span>Software Engineering</span></div>
+  <h3 class="group">Certifications</h3>
+  <div class="cols">
+    <div class="box cert">🏆<h3>SAP ABAP Training Certificate</h3><p>One IT Solutions • 2026</p></div>
+    <div class="box cert">🎖️<h3>Joule Studio Beginner Certificate</h3><p>SAP • 2026</p></div>
+    <div class="box cert">📈<h3>Exploring SAP Analytics Cloud (Beginner Level)</h3><p>SAP Learning • 2026</p></div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <p class="label">Get in touch</p>
+  <h2 class="title">Let's <span class="grad">Connect</span></h2>
+  <p class="sub">Open to full-time SAP ABAP roles and opportunities.</p>
+  <div class="contact">
+    <div>
+      <a class="box" href="mailto:ganeshsambangi08@gmail.com"><span>📧</span><div><small>Email</small>ganeshsambangi08@gmail.com</div></a>
+      <a class="box" href="tel:+918919281887"><span>📱</span><div><small>Phone</small>+91 8919281887</div></a>
+      <div class="box"><span>📍</span><div><small>Location</small>Bobbili, Andhra Pradesh 535558</div></div>
+      <div class="box"><span>✅</span><div><small>Availability</small>Open to Opportunities</div></div>
+      <a class="box" href="https://github.com/ganesh891928" target="_blank" rel="noopener"><span>🐙</span><div><small>GitHub</small>View Repositories</div></a>
+    </div>
+    <div class="rings"><div class="avatar"><img src="photo.jpg" alt="Ganesh Sambangi"></div></div>
+  </div>
+</section>
+</main>
+
+<footer>Designed &amp; built by <span class="grad">Ganesh Sambangi</span> · © 2026 · All rights reserved.</footer>
+
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loader = document.getElementById('loader');
+setTimeout(() => loader.classList.add('hide'), still ? 0 : 1200);
+
+const words = ['SAP ABAP','ALV Reports','Data Dictionary','OOP ABAP','Open SQL','IDoc & ALE','SmartForms','BAPI & BADI','S/4HANA','RICEFW'];
+document.getElementById('ticker').innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join('');
+
+const menu = document.getElementById('menu'), links = document.querySelector('.links');
+const setMenu = open => { links.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+menu.onclick = () => setMenu(!links.classList.contains('open'));
+links.onclick = e => { if (e.target.closest('a')) setMenu(false); };
+
+const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('visible')), {rootMargin: '0px 0px -60px'});
+document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
+
+if (matchMedia('(pointer: fine)').matches && !still) {
+  document.documentElement.classList.add('fine');
+  const dot = document.getElementById('dot'), ring = document.getElementById('ring');
+  addEventListener('mousemove', e => {
+    for (const el of [dot, ring]) { el.style.left = e.clientX + 'px'; el.style.top = e.clientY + 'px'; }
+    const size = e.target.closest('a,button') ? '54px' : '36px';
+    ring.style.width = ring.style.height = size;
+  });
+}
+
+const canvas = document.getElementById('particles'), ctx = canvas.getContext('2d');
+const colors = ['#4f46e5','#ec4899','#06b6d4','#f59e0b','#818cf8'];
+let dots = [];
+function size() {
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  dots = Array.from({length: Math.min(90, innerWidth / 14 | 0)}, (_, i) => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4,
+    r: Math.random() * 2 + 1.2, c: colors[i % colors.length]
+  }));
+  if (still) draw();
+}
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  dots.forEach((a, i) => {
+    a.x += a.vx; a.y += a.vy;
+    if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+    if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+    for (let j = i + 1; j < dots.length; j++) {
+      const b = dots[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 130) {
+        ctx.globalAlpha = (1 - d / 130) * .25; ctx.strokeStyle = a.c;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = .6; ctx.fillStyle = a.c;
+    ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.fill();
+  });
+  if (!still) requestAnimationFrame(draw);
+}
+addEventListener('resize', size);
+size(); if (!still) draw();
+</script>
+</body>
+</html>
