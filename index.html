@@ -188,7 +188,7 @@ footer{text-align:center;padding:34px 5%;border-top:1px solid var(--border);back
   </div>
   <h3 class="group">Tech Stack</h3>
   <div class="chips">
-    <span>Field Symbols</span><span>Work Areas</span><span>Joins</span><span>Tables</span><span>Structures</span><span>Views</span><span>Data Elements</span><span>Domains</span><span>Search Helps</span><span>BDC</span><span>BAPI</span><span>RFC</span><span>User Exits</span><span>BADIs</span><span>SmartForms</span><span>SAP Scripts</span><span>Adobe Forms</span><span>IDocs</span><span>ALE</span><span>Dialog Programming</span><span>SAP S/4HANA</span><span>SAC</span><span>Datasphere</span><span>SAP GUI</span><span>Eclipse ADT</span><span>Git</span>
+    <span>CDS Views</span><span>AMDP</span><span>Field Symbols</span><span>Work Areas</span><span>Joins</span><span>Tables</span><span>Structures</span><span>Views</span><span>Data Elements</span><span>Domains</span><span>Search Helps</span><span>BDC</span><span>BAPI</span><span>RFC</span><span>User Exits</span><span>BADIs</span><span>SmartForms</span><span>SAP Scripts</span><span>Adobe Forms</span><span>IDocs</span><span>ALE</span><span>Dialog Programming</span><span>SAP S/4HANA</span><span>SAC</span><span>Datasphere</span><span>SAP GUI</span><span>Eclipse ADT</span><span>Git</span>
   </div>
 </section>
 
@@ -279,7 +279,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const loader = document.getElementById('loader');
 setTimeout(() => loader.classList.add('hide'), still ? 0 : 1200);
 
-const words = ['SAP ABAP','ALV Reports','Data Dictionary','OOP ABAP','Open SQL','IDoc & ALE','SmartForms','BAPI & BADI','S/4HANA','RICEFW'];
+const words = ['SAP ABAP','CDS Views','AMDP','ALV Reports','Data Dictionary','OOP ABAP','Open SQL','IDoc & ALE','SmartForms','BAPI & BADI','S/4HANA','RICEFW'];
 document.getElementById('ticker').innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join('');
 
 const menu = document.getElementById('menu'), links = document.querySelector('.links');
